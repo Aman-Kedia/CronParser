@@ -8,6 +8,10 @@ const parseCron = (cron) => {
   ];
 
   let parts = cron.trim().split(/\s+/);
+  if (parts.length < 6) {
+    console.log("Invalid Cron Expression");
+    return;
+  }
   const output = { command: parts[5] };
   parts = parts.slice(0, 5);
 
@@ -68,9 +72,14 @@ const parseCron = (cron) => {
 };
 
 function main() {
+  if (process.argv.length < 3) {
+    console.log("Invalid Cron Statement");
+    return;
+  }
   const cronArg = process.argv.slice(2).join(" ");
   const expanded = parseCron(cronArg);
   console.log(expanded);
 }
 
 if (require.main === module) main();
+module.exports = { parseCron };
